@@ -1,23 +1,32 @@
 # TODO App
 
-A simple, elegant todo list web application built with vanilla HTML, CSS, and JavaScript.
+A clean todo list web application built with vanilla HTML, CSS, and JavaScript. It lets you add tasks, mark them as done, label importance, filter by status, and switch between light and dark themes.
 
 ## Features
 
 - Add new tasks to your list
+- Prevent empty tasks and duplicate task names
 - Mark tasks as complete with checkboxes
-- Visual feedback for completed tasks (strikethrough text)
-- Clean, modern UI with gradient background
+- Mark tasks as important or not important
+- Filter tasks by important, not important, done, or not done
+- Remove tasks from the list
+- Double-click the page to toggle dark mode
+- Visual feedback for completed tasks with strikethrough text
+- Category buttons with CSS accent dots and hover states
+- Custom favicon linked in the page head
+- Clean, modern UI with responsive layout and gradient backgrounds
 - Responsive design for mobile and desktop
-- No dependencies — pure frontend implementation
+- No dependencies; pure frontend implementation
 
-## Screenshot
+## Interface
 
 The app features a clean interface with:
-- A gradient background in soft blues and whites
-- Card-based task composer and display areas
+
+- A soft gradient background for light mode and a darker theme for dark mode
+- Card-style task composer, category filters, and todo display area
 - Smooth animations and hover effects
-- Green accent color scheme
+- Teal primary accents with category-specific filter colors
+- A small SVG favicon for browser tabs
 
 ## Tech Stack
 
@@ -58,6 +67,8 @@ Then open `http://localhost:8000` in your browser.
 
 ```
 todo_website/
+├── assets/
+│   └── favicon.svg # Browser tab icon
 ├── index.html    # Main HTML structure
 ├── style.css     # All styles and theming
 ├── script.js     # Todo functionality
@@ -69,7 +80,10 @@ todo_website/
 1. Type your task in the input field
 2. Click the "Add" button
 3. Your task appears in the list below
-4. Click the checkbox to mark it as done/undone
+4. Click the checkbox to mark it as done or not done
+5. Use the importance buttons on a task to label it
+6. Use the category buttons to filter the list
+7. Double-click anywhere on the page to toggle dark mode
 
 ## Customization
 
