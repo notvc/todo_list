@@ -6,14 +6,121 @@ const taskInput = document.getElementById("task-input")
 const errorMessage = document.getElementById("error-message")
 const themeStatus = document.getElementById("theme-status")
 
+const isDarkMode = localStorage.getItem('dark-mode');
+const localtodoContent = JSON.parse(localStorage.getItem("todos"))
+
+if (localtodoContent) {
+    showLoadTodosModal()
+}
+
+function showLoadTodosModal() {
+    const modalOverlay = document.createElement("div")
+    Object.assign(modalOverlay.style, {
+        position: "fixed",
+        inset: "0",
+        backgroundColor: "rgba(0, 0, 0, 0.45)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: "9999",
+        padding: "20px"
+    })
+
+    const modal = document.createElement("div")
+    Object.assign(modal.style, {
+        backgroundColor: "#fff",
+        color: "#1f2937",
+        width: "100%",
+        maxWidth: "380px",
+        padding: "24px",
+        borderRadius: "8px",
+        boxShadow: "0 18px 45px rgba(0, 0, 0, 0.25)",
+        fontFamily: "sans-serif"
+    })
+
+    const title = document.createElement("h2")
+    title.textContent = "Load saved todos?"
+    Object.assign(title.style, {
+        margin: "0 0 10px",
+        fontSize: "20px"
+    })
+
+    const message = document.createElement("p")
+    message.textContent = "You have saved todos in local storage. Choose how you want to start."
+    Object.assign(message.style, {
+        margin: "0 0 18px",
+        fontSize: "14px",
+        lineHeight: "1.5"
+    })
+
+    const actions = document.createElement("div")
+    Object.assign(actions.style, {
+        display: "flex",
+        gap: "10px",
+        justifyContent: "flex-end",
+        flexWrap: "wrap"
+    })
+
+    const startEmptyBtn = document.createElement("button")
+    startEmptyBtn.type = "button"
+    startEmptyBtn.textContent = "Start empty"
+    Object.assign(startEmptyBtn.style, {
+        border: "1px solid #d1d5db",
+        backgroundColor: "#fff",
+        color: "#374151",
+        padding: "10px 14px",
+        borderRadius: "6px",
+        cursor: "pointer"
+    })
+
+    const loadTodosBtn = document.createElement("button")
+    loadTodosBtn.type = "button"
+    loadTodosBtn.textContent = "Load saved todos"
+    Object.assign(loadTodosBtn.style, {
+        border: "none",
+        backgroundColor: "#2563eb",
+        color: "#fff",
+        padding: "10px 14px",
+        borderRadius: "6px",
+        cursor: "pointer"
+    })
+
+    loadTodosBtn.addEventListener("click", () => {
+        todoContent = localtodoContent
+        editHTML(todoContent)
+        modalOverlay.remove()
+    })
+
+    startEmptyBtn.addEventListener("click", () => {
+        modalOverlay.remove()
+    })
+
+    actions.appendChild(startEmptyBtn)
+    actions.appendChild(loadTodosBtn)
+    modal.appendChild(title)
+    modal.appendChild(message)
+    modal.appendChild(actions)
+    modalOverlay.appendChild(modal)
+    document.body.appendChild(modalOverlay)
+}
+
+// 1. Check for saved preference on page load
+if (isDarkMode === 'enabled ') {
+    document.body.classList.add('dark-mode');
+}
+
 document.body.addEventListener("dblclick",
     () => {
         document.body.classList.toggle("dark-mode")
-        const isDarkMode = document.body.classList.contains("dark-mode")
+        const DarkMode = document.body.classList.contains("dark-mode")
         themeStatus.textContent = isDarkMode ? "Dark mode on" : "Double-click for dark mode"
+        // 3. Save the new preference in localStorage
+        DarkMode ?
+            localStorage.setItem('dark-mode', 'enabled')
+            :
+            localStorage.setItem('dark-mode', 'not-enabled');
     }
 )
-
 Add.addEventListener("click",
     () => {
         tasks = taskInput.value
@@ -42,6 +149,7 @@ async function addTasksToArray(task){
     todoContent.push(cleanTask)
     console.log(todoContent)
     await editHTML(todoContent)
+    localStorage.setItem("todos", JSON.stringify(todoContent))
 }
 function editHTML(array){
     displayContainer.innerHTML = ""
