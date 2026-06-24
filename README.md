@@ -1,6 +1,6 @@
 # TODO App
 
-A clean todo list web application built with vanilla HTML, CSS, and JavaScript. It lets you add tasks, mark them as done, label importance, filter by status, and switch between light and dark themes.
+A clean todo list web application built with vanilla HTML, CSS, and JavaScript. It lets you add tasks, mark tasks as done, label importance, filter by status, and store tasks in localStorage.
 
 ## Features
 
@@ -10,7 +10,8 @@ A clean todo list web application built with vanilla HTML, CSS, and JavaScript. 
 - Mark tasks as important or not important
 - Filter tasks by important, not important, done, or not done
 - Remove tasks from the list
-- Double-click the page to toggle dark mode
+- Prompt to load previously saved tasks from localStorage on page load
+- Double-click anywhere on the page to toggle dark mode
 - Visual feedback for completed tasks with strikethrough text
 - Category buttons with CSS accent dots and hover states
 - Custom favicon linked in the page head
@@ -27,6 +28,7 @@ The app features a clean interface with:
 - Smooth animations and hover effects
 - Teal primary accents with category-specific filter colors
 - A small SVG favicon for browser tabs
+- Empty-state message when there are no tasks
 
 ## Tech Stack
 
@@ -43,7 +45,7 @@ The app features a clean interface with:
 
 Or simply:
 ```bash
-double click index.html
+xdg-open index.html
 ```
 
 ### Using a Local Server (Recommended)
@@ -61,7 +63,7 @@ npx serve
 php -S localhost:8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open `http://localhost:8000/index.html` in your browser.
 
 ## Project Structure
 
@@ -81,9 +83,11 @@ todo_website/
 2. Click the "Add" button
 3. Your task appears in the list below
 4. Click the checkbox to mark it as done or not done
-5. Use the importance buttons on a task to label it
+5. Use the importance buttons on a task to label it as important or not important
 6. Use the category buttons to filter the list
-7. Double-click anywhere on the page to toggle dark mode
+7. Use "remove" to delete a task from the currently displayed list
+8. Refreshing the page shows a modal that lets you load saved tasks or start empty
+9. Double-click anywhere on the page to toggle dark mode
 
 ## Customization
 
@@ -103,6 +107,20 @@ Edit the CSS variables in `style.css` to change the color scheme:
     --danger: #c4513f;        /* Error/warning color */
 }
 ```
+
+## Data Storage
+
+- Todos are saved in `localStorage` under the key `todos`
+- Theme preference is stored in `localStorage` under the key `dark-mode`
+- On page load, if saved todos exist, the app shows a modal with two options:
+    - **Load saved todos**: loads and renders saved tasks
+    - **Start empty**: leaves the current in-memory list empty
+
+## Notes
+
+- Dark mode toggling is implemented and preference is written to localStorage when toggled.
+- The current dark-mode load check in `script.js` expects a value with a trailing space (`enabled `), so previously saved `enabled` may not auto-apply dark mode on reload.
+- Task updates (done/important/not important/remove while filtering) currently update the in-memory list; not every interaction re-saves to localStorage.
 
 ## Browser Support
 
